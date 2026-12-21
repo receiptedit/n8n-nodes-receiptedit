@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-receiptedit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "n8n node for the free ReceiptEdit API: invoice and receipt PDFs, EU e-invoices, document totals and US sales tax.",
   "license": "MIT",
   "homepage": "https://receiptedit.com/developers",
