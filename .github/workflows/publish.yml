@@ -1,0 +1,34 @@
+name: Publish to npm
+
+# Runs when a GitHub release is published. Uses npm trusted publishing (OIDC), so no npm
+# token is stored anywhere, and the package gets an npm provenance statement, which n8n
+# needs to verify a community node.
+# One-time setup on npmjs.com: package n8n-nodes-receiptedit > Settings > Trusted publishing >
+# GitHub Actions, organization or user receiptedit, repository n8n-nodes-receiptedit,
+# workflow publish.yml, environment left empty.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
+      - run: npm ci
+      - run: npm run lint
+      # Builds dist, then runs the mock tests and the free live calls (no key, nothing is counted).
+      - run: npm test
+        env:
+          RECEIPTEDIT_BASE_URL: https://receiptedit.com
+      - run: npm publish --provenance --access public

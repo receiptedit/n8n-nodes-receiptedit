@@ -1,0 +1,67 @@
+{
+  "name": "n8n-nodes-receiptedit",
+  "version": "1.0.0",
+  "description": "n8n node for the free ReceiptEdit API: invoice and receipt PDFs, EU e-invoices, document totals and US sales tax.",
+  "license": "MIT",
+  "homepage": "https://receiptedit.com/developers",
+  "bugs": {
+    "url": "https://github.com/receiptedit/n8n-nodes-receiptedit/issues",
+    "email": "hello@receiptedit.com"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "invoice",
+    "receipt",
+    "pdf",
+    "e-invoice",
+    "sales-tax"
+  ],
+  "author": {
+    "name": "ReceiptEdit",
+    "email": "hello@receiptedit.com",
+    "url": "https://receiptedit.com/developers"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/receiptedit/n8n-nodes-receiptedit.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm run lint && npm run build",
+    "release": "n8n-node release",
+    "dev": "n8n-node dev"
+  },
+  "files": [
+    "dist",
+    "!dist/tsconfig.tsbuildinfo"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/ReceiptEditApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/ReceiptEdit/ReceiptEdit.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.6.5",
+    "eslint": "9.32.0",
+    "n8n-workflow": "*",
+    "prettier": "3.6.2",
+    "typescript": "5.9.2",
+    "release-it": "^21.1.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
